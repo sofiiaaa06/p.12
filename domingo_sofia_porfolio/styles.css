@@ -1,0 +1,144 @@
+:root{
+  
+  --pink:#ff1aa8;
+  --bg:#f2f2f2;
+  --text:#fff;
+
+  --gap:20px;
+  --canvas-max:1200px;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  background:var(--bg);
+  font-family: Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+
+.canvas{
+  width:100%;
+  max-width:var(--canvas-max);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:var(--gap);
+}
+
+
+.hero{
+  background:var(--pink);
+  color:var(--text);
+  padding:70px 60px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.hero__top{
+  font-size:clamp(70px, 7vw, 110px);
+  font-weight:800;
+  line-height:0.9;
+}
+
+.hero__mid{
+  margin:30px 0;
+  font-size:22px;
+  letter-spacing:1px;
+}
+
+.hero__bot{
+  font-size:clamp(70px, 7vw, 110px);
+  font-weight:800;
+  line-height:0.9;
+}
+
+
+.blob{
+  background:var(--pink);
+  border-radius:50%;
+  position:relative;
+  aspect-ratio:1 / 1;  
+  overflow:hidden;
+}
+
+
+.oval{
+  background:var(--pink);
+  border-radius:999px;
+  padding:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  overflow:hidden;
+}
+
+
+.bar{
+  grid-column:1 / -1;
+  background:var(--pink);
+  padding:40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+
+.pill{
+  color:var(--text);
+  text-decoration:none;
+  font-size:56px;
+  transition:transform .2s ease;
+}
+
+.pill:hover{
+  transform:scale(1.05);
+}
+
+
+.blob .pill{
+  position:absolute;
+}
+
+
+.pill--inline{
+  position:static !important;
+}
+
+
+.pill--p1{ top:18%; left:18%; }
+.pill--p2{ top:40%; right:18%; }
+.pill--p3{ bottom:18%; left:22%; }
+
+.pill--p6{ top:22%; left:22%; }
+.pill--p7{ top:45%; right:20%; }
+.pill--p8{ bottom:18%; left:28%; }
+
+
+.p5wrap{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+
+.pill--p4,
+.pill--p5{
+  font-size:64px;
+}
+
+
+@media (max-width:900px){
+  .canvas{
+    grid-template-columns:1fr;
+  }
+
+  .bar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+  }
+}
